@@ -1,7 +1,10 @@
-const BASE_URL = import.meta.env.VITE_API_URL;
+import axios from "axios";
+
+const API = axios.create({
+  baseURL: "http://127.0.0.1:8000/"
+});
 
 export const getPredictions = async () => {
-  const res = await fetch(`${BASE_URL}/predict`);
-  const data = await res.json();
-  return data.predictions;
+  const res = await API.get("/predict");
+  return res.data.predictions;
 };
