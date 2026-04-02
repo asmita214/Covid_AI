@@ -1,9 +1,14 @@
 import joblib
 import pandas as pd
 
-def load_model():
-    model = joblib.load("../model/covid_model.pkl")
-    features = joblib.load("../model/features.pkl")
-    last_data = pd.read_csv("../model/last_data.csv")
+import joblib
 
-    return model, features, last_data
+def load_model():
+    try:
+        model = joblib.load("model/covid_model.pkl")
+        features = []
+        last_data = None
+        return model, features, last_data
+    except Exception as e:
+        print("MODEL LOAD ERROR:", e)
+        return None, None, None
